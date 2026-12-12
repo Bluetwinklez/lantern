@@ -1230,13 +1230,13 @@ impl LauncherUi {
     /// Whether `entry` belongs in `filter`. Hidden apps stay out of every list except Hidden.
     pub(crate) fn in_filter(&self, entry: &AppEntry, filter: Filter) -> bool {
         let hidden = self.settings.hidden.contains(entry.app.id);
-        let status = entry.status(self.platform, self.caps.manage_apps);
+        let status = || entry.status(self.platform, self.caps.manage_apps);
         match filter {
             Filter::Hidden => hidden,
             Filter::All => !hidden,
-            Filter::Installed => !hidden && status.is_installed(),
-            Filter::Updates => !hidden && status == AppStatus::UpdateAvailable,
-            Filter::NotInstalled => !hidden && !status.is_installed(),
+            Filter::Installed => !hidden && status().is_installed(),
+            Filter::Updates => !hidden && status() == AppStatus::UpdateAvailable,
+            Filter::NotInstalled => !hidden && !status().is_installed(),
         }
     }
 
@@ -1254,10 +1254,10 @@ impl LauncherUi {
             }
         }
         self.toasts.retain(|t| t.until > now);
-        if self.toasts.is_empty() {
+        let Some(until) = self.toasts.iter().map(|toast| toast.until).reduce(f64::min) else {
             return;
-        }
-        ctx.request_repaint_after(Duration::from_millis(250));
+        };
+        ctx.request_repaint_after(Duration::from_secs_f64(until - now));
         let t = Tokens::get(ctx);
         let anchor = egui::vec2(-20.0, -(crate::views::FOOTER_H + 12.0));
         egui::Area::new(egui::Id::unique("toasts"))
