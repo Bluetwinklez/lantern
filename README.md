@@ -20,11 +20,12 @@ Lantern installs, updates and opens the apps in its signed catalog on Windows x6
 | [Lantern Deck](https://github.com/Bluetwinklez/lantern-deck) | Presentation editor |
 | [Lantern PDF](https://github.com/Bluetwinklez/lantern-pdf) | Read, organise, annotate, sign and protect PDFs |
 | [Lantern Photo](https://github.com/Bluetwinklez/lantern-photo) | Image editor with layers and masks |
+| [Lantern Vector](https://github.com/LanternSuite/lantern-vector) | Vector illustration |
 | [Lantern Fig](https://github.com/Bluetwinklez/lantern-fig) | Interface design and prototyping |
 | [Lantern Design](https://github.com/Bluetwinklez/lantern-design) | Page layout and desktop publishing |
 | [Lantern Film](https://github.com/Bluetwinklez/lantern-film) | Video editor |
 
-The stable catalog decides which apps and versions Lantern offers.
+The stable catalog decides which apps and versions Lantern offers. To install the nine editors (Word, Grid, Deck, PDF, Photo, Vector, Design, Fig and Film) without the launcher, use the single [Lantern Suite setup](https://github.com/Bluetwinklez/lantern-suite).
 
 ## How installs are checked
 
